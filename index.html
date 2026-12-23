@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Gym">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Home Gym Training v4</title>
+<title>Home Gym Training v5</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -331,6 +331,8 @@ details.card>summary::-webkit-details-marker{display:none}
 .fin .row{margin-top:20px}
 .fin .info{margin:10px 0 6px}
 details.card>summary .count{white-space:nowrap}
+/* ===== v5: Knie-Vorbereitung in Tag A / B / C ===== */
+.warm h4.prep{margin-top:14px}
 </style>
 
 <div class="wrap">
@@ -432,35 +434,68 @@ const FIG={
  cossack:Zn(76,66,10)+Hd(44,24)+Ln(44,31,44,58)+Pl('44,60 22,58 26,75')+Pl('44,60 98,74 99,65')+Ln(44,38,34,50)+Ln(44,38,54,50)+Ar('M70 40 Q58 30 46 36','52,32 46,36 51,40'),
  swing:Ln(18,20,18,76,'w')+Zn(72,40,9)+Hd(54,14)+Ln(54,21,54,46)+Ln(54,46,56,75)+Ln(56,75,64,75)+Ln(54,46,32,70,'gh')+Ln(54,46,88,30)+Ln(54,28,20,34)+Ar('M30 76 Q76 84 94 40','88,43 94,40 95,47'),
  tspine:Zn(60,46,10)+Hd(90,44)+Pl('82,48 40,50 40,75 18,75')+Ln(82,48,82,75)+Pl('80,48 72,24 86,40')+Ar('M60 20 Q70 4 84 14','78,12 84,14 84,8'),
- ham:Zn(66,42,9)+Hd(18,64)+Ln(24,67,62,69)+Ln(62,69,104,71)+Ln(62,69,74,22)+Ln(30,67,50,48)+Ln(50,48,74,22,'gh')
+ ham:Zn(66,42,9)+Hd(18,64)+Ln(24,67,62,69)+Ln(62,69,104,71)+Ln(62,69,74,22)+Ln(30,67,50,48)+Ln(50,48,74,22,'gh'),
+ wallsit:Ln(18,8,18,76,'w')+Zn(70,50,9)+Hd(42,18)+Ln(41,25,40,50)+Pl('40,52 70,50 70,75 80,75')+Ln(41,34,62,48)+Ar('M78 38 Q86 48 78 60','74,56 78,60 82,58'),
+ stepdown:Pl('16,60 50,60 50,76 16,76','w')+Zn(68,68,8)+Hd(36,14)+Ln(36,21,36,46)+Pl('36,48 34,60 44,60')+Pl('36,48 68,70 78,74')+Ln(36,30,24,42)+Ln(36,30,50,40)+Ar('M62 52 Q70 60 74 68','70,64 74,68 76,62'),
+ tke:Ln(104,48,78,50,'bar')+Zn(70,52,8)+Hd(40,14)+Ln(40,21,40,48)+Pl('40,50 36,75 46,75')+Pl('40,50 70,52 66,75')+Ln(40,30,28,42)+Ln(40,30,54,40)+Ar('M78 40 Q86 50 78 62','74,58 78,62 82,60'),
+ couch:Ln(104,10,104,76,'w')+Zn(50,62,11)+Hd(58,16)+Ln(58,23,56,50)+Pl('56,52 78,52 80,75 88,75')+Pl('56,52 40,70 104,46')+Ln(58,32,76,48)+Ar('M42 58 Q48 50 56 54','50,51 56,54 51,58')
 };
 const svgFig=k=>`<svg class="fig" viewBox="0 0 120 80" role="img" aria-label="Skizze">${Ln(6,76,114,76,'g')}${FIG[k]}</svg>`;
 const MOB={
  ninety:{n:'90/90 Hüftrotation',d:'8× pro Seite · ~1 min',c:'Aufrecht sitzen, beide Knie langsam zur anderen Seite kippen. Hände hinten abstützen ist ok.'},
  wgs:{n:"World's Greatest Stretch",d:'5× pro Seite',c:'Tiefer Ausfallschritt, Hand innen neben den Fuß, anderen Arm zur Decke drehen, Blick folgt.'},
  hipflex:{n:'Hüftbeuger & Beinstrecker',d:'2× 20 s pro Seite, leicht wippen',c:'Halbkniend, Po anspannen, Becken nach hinten kippen – Zug vorne an Leiste und Oberschenkel. Fuß an der Wand = intensiver.'},
- ankle:{n:'Knie zur Wand',d:'10× pro Seite',c:'Ferse bleibt am Boden, Knie über die Zehen zur Wand schieben. Abstand vergrößern, bis es knapp nicht mehr geht.'},
+ ankle:{n:'Knie zur Wand',d:'2× 12 pro Seite',c:'Ferse bleibt am Boden, Knie über die Zehen zur Wand schieben. Sprunggelenk mobilisieren, Abstand nur so weit, wie die Ferse unten bleibt.'},
  disl:{n:'Schulter-Dislocates',d:'10× mit Besenstiel oder Band',c:'Arme gestreckt, breit greifen, im Bogen über den Kopf nach hinten und zurück. Enger greifen = schwerer.'},
  cossack:{n:'Cossack Squat',d:'5× pro Seite',c:'Breiter Stand, auf ein Bein absinken, anderes Bein gestreckt, Zehen hoch. Öffnet die Adduktoren für tiefe Kniebeugen.'},
  swing:{n:'Beinpendel',d:'10× vor/zurück + 10× seitlich pro Seite',c:'An der Wand halten, Bein locker schwingen, Amplitude langsam steigern. Weckt Beinbeuger und Hüfte fürs Kreuzheben.'},
- tspine:{n:'BWS-Rotation im Vierfüßler',d:'8× pro Seite',c:'Hand an den Kopf, Ellbogen erst nach unten, dann zur Decke drehen. Becken bleibt ruhig – gut gegen die Bike-Haltung.'}
+ tspine:{n:'BWS-Rotation im Vierfüßler',d:'8× pro Seite',c:'Hand an den Kopf, Ellbogen erst nach unten, dann zur Decke drehen. Becken bleibt ruhig – gut gegen die Bike-Haltung.'},
+ wallsit:{n:'Wandsitz',d:'3–4× 30–45 s',c:'Isometrie: Rücken an der Wand, Füße so weit vor, dass der Kniewinkel sauber und schmerzfrei bleibt. Knie über den Füßen, Gewicht auf den Fersen.'},
+ stepdown:{n:'Langsame Step-Downs',d:'2–3× 10 pro Seite',c:'Auf einer Stufe stehen, 3 s kontrolliert absenken. Nur so tief wie schmerzfrei, Knie bleibt über dem Fuß.'},
+ tke:{n:'TKE mit Band',d:'2–3× 15 pro Seite',c:'Terminal Knee Extension: Band auf Kniehöhe in der Kniekehle. Knie sauber strecken, ohne ins Hohlkreuz zu gehen.'},
+ couch:{n:'Couch Stretch',d:'60 s pro Seite',c:'Hinteres Knie nah an Wand oder Sofa, hinterer Fuß hoch. Po fest, Becken leicht nach hinten kippen. Oberschenkel und Hüftbeuger.'}
 };
 const EXTRA={A:'cossack',B:'swing',C:'tspine'};
-const warmGen=day=>['ninety','wgs','hipflex','ankle','disl',EXTRA[day],'10 Luftkniebeugen'];
-const STRETCH=[
- {f:'hipflex',n:'Couch Stretch',d:'2× 60 s pro Seite',c:'Hinterer Fuß an Wand oder Sofa, Po fest. Wichtigste Dehnung, wenn du viel sitzt und fährst.'},
- {f:'ninety',n:'90/90 halten',d:'2× 45 s pro Seite',c:'Oberkörper aufrecht über das vordere Schienbein lehnen. Hüfte außen.'},
- {f:'ham',n:'Beinbeuger liegend',d:'2× 45 s pro Seite',c:'Gurt oder Handtuch um den Fuß, Bein gestreckt hochziehen, anderes Bein bleibt am Boden.'}
+const KNEE={A:['wallsit','tke'],B:['stepdown','tke'],C:['wallsit','stepdown']};
+const WARM_MOB=day=>['ninety','wgs','hipflex','ankle','disl',EXTRA[day]];
+const WARM_AIR={id:'air',n:'10 Luftkniebeugen'};
+const WARM_BAR=[
+ {id:'bar-rdl',n:'Leere Stange: 5× RDL'},
+ {id:'bar-fs',n:'5× Frontkniebeuge'},
+ {id:'bar-ohp',n:'5× Überkopfdrücken'},
+ {id:'bar-hpc',n:'3× Hang Clean'}
 ];
-const WARM_BAR=['Leere Stange: 5× RDL','5× Frontkniebeuge','5× Überkopfdrücken','3× Hang Clean'];
+const OLD_WARM=day=>[...WARM_MOB(day),WARM_AIR.id,...WARM_BAR.map(b=>b.id)];
+const warmIds=day=>[...WARM_MOB(day),WARM_AIR.id,...KNEE[day],...WARM_BAR.map(b=>b.id)];
+const STRETCH=[
+ {id:'couch',f:'couch',n:'Couch Stretch',d:'60 s pro Seite',c:'Hinterer Fuß an Wand oder Sofa, Po fest. Oberschenkel und Hüftbeuger – nach dem Training wiederholen, falls die Hüfte noch zu ist.'},
+ {id:'ninety-hold',f:'ninety',n:'90/90 halten',d:'2× 45 s pro Seite',c:'Oberkörper aufrecht über das vordere Schienbein lehnen. Hüfte außen.'},
+ {id:'ham',f:'ham',n:'Beinbeuger liegend',d:'2× 45 s pro Seite',c:'Gurt oder Handtuch um den Fuß, Bein gestreckt hochziehen, anderes Bein bleibt am Boden.'}
+];
 const SS_NAME={'1':'Supersatz 1','2':'Supersatz 2','3':'Supersatz 3','4':'Supersatz 4'};
 
 /* ---------- Storage ---------- */
 const KEY='homegym.v1';
-let S={day:'A',draft:{},warm:{},rec:{},sessions:[],auto:true,sound:true};
+let S={day:'A',draft:{},warm:{},cool:{},rec:{},sessions:[],auto:true,sound:true};
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
 if(!DAYS[S.day]){S.day=(S.lastDay&&DAYS[S.lastDay])?S.lastDay:'A';try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.warm||typeof S.warm!=='object')S.warm={};
+if(!S.cool||typeof S.cool!=='object')S.cool={};
+if(!S.draft||typeof S.draft!=='object')S.draft={};
+if(!S.rec||typeof S.rec!=='object')S.rec={};
+if(!Array.isArray(S.sessions))S.sessions=[];
 function save(){try{S.lastDay=S.day;localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function keyedChecks(store,day,ids,oldIds){
+  let w=store[day];
+  if(Array.isArray(w)){
+    const o={};(oldIds||ids).forEach((id,i)=>{if(w[i])o[id]=true});
+    store[day]=o;save();return o;
+  }
+  if(!w||typeof w!=='object')store[day]={};
+  return store[day];
+}
+function warmState(day){return keyedChecks(S.warm,day,warmIds(day),OLD_WARM(day))}
+function coolState(day){return keyedChecks(S.cool,day,STRETCH.map(s=>s.id))}
 
 /* ---------- Helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -553,7 +588,7 @@ function feelBlock(){
   return h+'</div>';
 }
 function render(){
-  $('#dateline').textContent='Home Gym v4 · '+today();
+  $('#dateline').textContent='Home Gym v5 · '+today();
   chrome();
   if(V==='D')return renderDash();
   if(V==='H')return renderHistory();
@@ -562,8 +597,8 @@ function render(){
 function renderTraining(){
   const D=DAYS[S.day],dr=getDraft(S.day),lt=lightOn(),list=exList(S.day);
   $('#title').innerHTML=D.title+(lt?' <span class="lpill">Leicht</span>':'');$('#focus').textContent=D.focus;
-  const wm=S.warm[S.day]||[];
-  const WG=warmGen(S.day),allW=[...WG,...WARM_BAR];
+  const wm=warmState(S.day);
+  const ids=warmIds(S.day);
   const mainEx=D.ex.find(e=>e.id===D.main);
   const mw=(dr[D.main]||[]).map(s=>s.kg).find(k=>k!=null);
   let warmSets='';
@@ -571,11 +606,12 @@ function renderTraining(){
     warmSets=`<h4>Aufwärmsätze ${esc(mainEx.name)} (Arbeitsgewicht ${fmt(mw)} kg)</h4><div class="wsets">`+
     [[.5,5],[.7,3],[.85,2]].map(([p,r])=>`<div class="wset"><b>${fmt(r25(mw*p))}</b><span>${r}× · ${p*100} %</span></div>`).join('')+'</div>';
   }else warmSets=`<h4>Aufwärmsätze</h4><p class="note">2–3 Sätze mit 50 / 70 / 85 % – erscheinen hier, sobald bei ${esc(mainEx.name)} ein Gewicht steht.</p>`;
-  const wdone=allW.filter((_,i)=>wm[i]).length;
-  let h=dayPick()+feelBlock()+`<section><details class="card" ${wdone<allW.length?'open':''}><summary><span class="sumtitle">Aufwärmen</span><span class="count">${wdone}/${allW.length} · ca. 10 min</span></summary><div class="warm">
+  const wdone=ids.filter(id=>wm[id]).length;
+  let h=dayPick()+feelBlock()+`<section><details class="card" ${wdone<ids.length?'open':''}><summary><span class="sumtitle">Aufwärmen</span><span class="count wcount">${wdone}/${ids.length} · ca. 12 min</span></summary><div class="warm">
    <div class="info">Vor dem Training nur <b>dynamisch</b> mobilisieren, kurze Positionen. Lange Dehnung kommt danach (unten). Tipp auf eine Skizze vergrößert sie.</div>
-   <h4>Mobilisation · ~6 min</h4>${WG.map((t,i)=>MOB[t]?mob(t,i,wm):chk(t,i,wm)).join('')}
-   <h4>Leere Stange</h4>${WARM_BAR.map((t,i)=>chk(t,i+WG.length,wm)).join('')}
+   <h4>Mobilisation · ~6 min</h4>${WARM_MOB(S.day).map(k=>mob(k,wm)).join('')}${chk(WARM_AIR.n,WARM_AIR.id,wm)}
+   <h4 class="prep">Knie-Vorbereitung · ~4 min</h4>${KNEE[S.day].map(k=>mob(k,wm)).join('')}
+   <h4>Leere Stange</h4>${WARM_BAR.map(b=>chk(b.n,b.id,wm)).join('')}
    ${warmSets}</div></details></section>`;
   let lastSS='';
   list.forEach(ex=>{
@@ -589,10 +625,13 @@ function renderTraining(){
    <div class="row" style="justify-content:center"><button class="ghost" id="resetDay">Eingaben zurücksetzen</button></div></section>`;
   $('#main').innerHTML=h;
 }
-function mob(k,i,wm){const m=MOB[k];return `<div class="mob ${wm[i]?'done':''}">${svgFig(k)}<div><b>${esc(m.n)}</b><span class="dose">${m.d}</span><div class="cue">${esc(m.c)}</div></div><input type="checkbox" data-w="${i}" ${wm[i]?'checked':''} aria-label="${esc(m.n)} erledigt"></div>`}
+function mob(k,wm){const m=MOB[k];return `<div class="mob ${wm[k]?'done':''}">${svgFig(k)}<div><b>${esc(m.n)}</b><span class="dose">${m.d}</span><div class="cue">${esc(m.c)}</div></div><input type="checkbox" data-w="${k}" ${wm[k]?'checked':''} aria-label="${esc(m.n)} erledigt"></div>`}
 function weekCard(){return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Wochenrhythmus</span><span class="wkcount">Mo · Mi · Fr</span></summary><div class="warm"><div class="info"><b>Kraft</b> z. B. Mo (A) · Mi (B) · Fr (C), mindestens ein Ruhetag zwischen den Krafttagen.</div><div class="info"><b>Rouvy:</b> 1× hart an der Schwelle (nicht am Tag vor einem Krafttag), 1× locker Grundlage (Zone 2).</div><div class="info"><b>Ab Februar:</b> auf 2 Krafttage reduzieren, mehr Schnellkraft und Kraftausdauer.</div></div></details></section>`}
-function stretchCard(){return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Dehnen danach</span><span class="count">2–3× / Woche · ~7 min</span></summary><div class="warm"><div class="info">Nach dem Training, nach dem Biken oder abends. Ruhig atmen, Dehnung deutlich spüren, aber kein Schmerz. Regelmäßigkeit bringt mehr als Intensität.</div>${STRETCH.map(s=>`<div class="mob">${svgFig(s.f)}<div><b>${esc(s.n)}</b><span class="dose">${s.d}</span><div class="cue">${esc(s.c)}</div></div><span></span></div>`).join('')}</div></details></section>`}
-function chk(t,i,wm){return `<label class="check ${wm[i]?'done':''}"><input type="checkbox" data-w="${i}" ${wm[i]?'checked':''}><span>${esc(t)}</span></label>`}
+function stretchCard(){
+  const cm=coolState(S.day),done=STRETCH.filter(s=>cm[s.id]).length;
+  return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Dehnen danach</span><span class="count ccount">${done}/${STRETCH.length} · ~5 min</span></summary><div class="warm"><div class="info">Nach dem Training, nach dem Biken oder abends. Ruhig atmen, Dehnung deutlich spüren, aber kein Schmerz. Regelmäßigkeit bringt mehr als Intensität.</div>${STRETCH.map(s=>`<div class="mob ${cm[s.id]?'done':''}">${svgFig(s.f)}<div><b>${esc(s.n)}</b><span class="dose">${s.d}</span><div class="cue">${esc(s.c)}</div></div><input type="checkbox" data-c="${s.id}" ${cm[s.id]?'checked':''} aria-label="${esc(s.n)} erledigt"></div>`).join('')}</div></details></section>`;
+}
+function chk(t,id,wm){return `<label class="check ${wm[id]?'done':''}"><input type="checkbox" data-w="${id}" ${wm[id]?'checked':''}><span>${esc(t)}</span></label>`}
 function exCard(ex,sets){
   const r=S.rec[ex.id],sg=ex.light?{tag:'info',txt:ex.lw<1?'Leicht · ca. −10 %':'Leicht · gleiches Gewicht, explosiv'}:suggest(ex);
   const tagPill=sg.tag?`<span class="pill ${sg.tag}">${sg.tag==='up'?'↑ ':sg.tag==='down'?'↓ ':''}${sg.txt}</span>`:'';
@@ -656,12 +695,20 @@ main.addEventListener('focusin',e=>{
   const id=inp.closest('.setrow').dataset.ex;const pl=main.querySelector(`[data-pl="${id}"]`);if(pl)pl.innerHTML=platesHTML(num(inp.value));
 });
 main.addEventListener('change',e=>{
-  const w=e.target.dataset.w;if(w==null)return;
-  const a=S.warm[S.day]||(S.warm[S.day]=[]);a[+w]=e.target.checked;save();
-  e.target.closest('.check,.mob').classList.toggle('done',e.target.checked);
-  const tot=warmGen(S.day).length+WARM_BAR.length;
-  const n=Array.from({length:tot},(_,i)=>a[i]).filter(Boolean).length;
-  main.querySelector('.count').textContent=n+'/'+tot+' · ca. 10 min';
+  const w=e.target.dataset.w,c=e.target.dataset.c;
+  if(w!=null){
+    const a=warmState(S.day);a[w]=e.target.checked;save();
+    e.target.closest('.check,.mob').classList.toggle('done',e.target.checked);
+    const ids=warmIds(S.day),n=ids.filter(id=>a[id]).length;
+    const el=main.querySelector('.wcount');if(el)el.textContent=n+'/'+ids.length+' · ca. 12 min';
+    return;
+  }
+  if(c!=null){
+    const a=coolState(S.day);a[c]=e.target.checked;save();
+    e.target.closest('.mob').classList.toggle('done',e.target.checked);
+    const n=STRETCH.filter(s=>a[s.id]).length;
+    const el=main.querySelector('.ccount');if(el)el.textContent=n+'/'+STRETCH.length+' · ~5 min';
+  }
 });
 main.addEventListener('click',e=>{
   unlockAudio();
@@ -681,7 +728,7 @@ main.addEventListener('click',e=>{
   }
   if(e.target.id==='finish')return finish();
   if(e.target.id==='resetDay'){
-    if(e.target.dataset.armed){delete S.draft[S.day];delete S.draft[S.day+'L'];delete S.warm[S.day];save();render();toast('Zurückgesetzt')}
+    if(e.target.dataset.armed){delete S.draft[S.day];delete S.draft[S.day+'L'];delete S.warm[S.day];delete S.cool[S.day];save();render();toast('Zurückgesetzt')}
     else{e.target.dataset.armed=1;e.target.textContent='Wirklich zurücksetzen?';e.target.classList.add('danger');setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.armed;e.target.textContent='Eingaben zurücksetzen';e.target.classList.remove('danger')}},3000)}
   }
   if(e.target.id==='clearHist'){
@@ -721,7 +768,7 @@ function finish(){
   if(lt)sess.light=true;if(f&&f.v)sess.feel=f.v;
   S.sessions.push(sess);
   const title=DAYS[S.day].title;
-  delete S.draft[S.day];delete S.draft[S.day+'L'];delete S.warm[S.day];S.feel=null;save();
+  delete S.draft[S.day];delete S.draft[S.day+'L'];delete S.warm[S.day];delete S.cool[S.day];S.feel=null;save();
   stopTimer();$('#timer').hidden=true;
   let ent=null;try{ent=autoLog(S.day,{feel:f&&f.v||null,light:lt})}catch(e){}
   $('#main').innerHTML=`<section class="card summary fin"><div class="eyebrow">${esc(title)} abgeschlossen${lt?' · Leichte Version':''}</div><h3>Stark. Gespeichert.</h3>
@@ -1115,7 +1162,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet()});
 
 /* ---------- Backup ---------- */
 function snapS(){return Object.assign({},S)}
-function backupJSON(){return JSON.stringify({app:'homegym',schema:4,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L}},null,1)}
+function backupJSON(){return JSON.stringify({app:'homegym',schema:5,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L}},null,1)}
 async function exportData(copy){
  const txt=backupJSON(),name='homegym-backup-'+todayK()+'.json';
  if(copy){try{await navigator.clipboard.writeText(txt);toast('Backup in der Zwischenablage')}catch(err){toast('Kopieren nicht möglich')}return}
