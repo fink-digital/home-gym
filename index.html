@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Gym">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Home Gym Training v5</title>
+<title>Home Gym Training v6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -333,6 +333,45 @@ details.card>summary::-webkit-details-marker{display:none}
 details.card>summary .count{white-space:nowrap}
 /* ===== v5: Knie-Vorbereitung in Tag A / B / C ===== */
 .warm h4.prep{margin-top:14px}
+
+/* ===== v6: Mobility-Tab ===== */
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.tab{padding:8px 1px 7px;font-size:15.5px;min-width:0}
+.tab small{font-size:9px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mobp{margin-bottom:16px}
+.mpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mpre button{min-width:0;min-height:62px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 6px;text-align:center}
+.mpre button b{display:block;font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.02em;line-height:1.05;text-transform:uppercase}
+.mpre button small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.2}
+.mpre button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.mpre button[aria-pressed="true"] small{color:var(--accent)}
+.mfil{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.mfil .chip{min-height:36px}
+.mstat{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 10px;min-height:28px}
+.mstat span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mstat button{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;padding:4px 0;text-decoration:underline;text-underline-offset:2px}
+.msec{margin-bottom:12px}
+.msec .lbl{margin-top:4px}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.mx:first-child{border-top:0}
+.mx b{display:block;font-size:15px;line-height:1.25}
+.mx .dose{display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);margin-top:2px}
+.mx .cue{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.mx.done b{color:var(--muted);text-decoration:line-through}
+.mx.done .fig,.mx.done .dose{opacity:.55}
+.mx-act{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}
+.mx-t,.mx-c,.mx-d{min-width:52px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);font-family:var(--mono);font-weight:700;font-size:13px;padding:0 8px}
+.mx-c{display:grid;place-items:center}
+.mx-c svg{width:20px;height:20px;stroke:var(--muted)}
+.mx.done .mx-c{background:var(--ok);border-color:var(--ok)}
+.mx.done .mx-c svg{stroke:#fff}
+.mx-d{font-family:var(--text);font-size:12px;font-weight:600;color:var(--warn);border-color:transparent;background:transparent;height:32px}
+.mx .own{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:6px}
+.madd{width:100%;margin-top:4px}
+.mhint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.msel{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:15px var(--text);padding:0 12px}
+.timer.mob .presets{display:none}
+@media (max-width:380px){.tab{font-size:14.5px}.tab small{font-size:8.5px}.mpre button b{font-size:14.5px}}
 </style>
 
 <div class="wrap">
@@ -352,6 +391,7 @@ details.card>summary .count{white-space:nowrap}
     <button class="tab" role="tab" data-v="D">Dashboard<small>Ampel · Kalender</small></button>
     <button class="tab" role="tab" data-v="T">Training<small>Tag A · B · C</small></button>
     <button class="tab" role="tab" data-v="H">Verlauf<small>Kraft</small></button>
+    <button class="tab" role="tab" data-v="M">Mobility<small>Dehnen · Quickies</small></button>
   </nav>
 
   <main id="main"></main>
@@ -588,10 +628,11 @@ function feelBlock(){
   return h+'</div>';
 }
 function render(){
-  $('#dateline').textContent='Home Gym v5 · '+today();
+  $('#dateline').textContent='Home Gym v6 · '+today();
   chrome();
   if(V==='D')return renderDash();
   if(V==='H')return renderHistory();
+  if(V==='M')return renderMobility();
   renderTraining();
 }
 function renderTraining(){
@@ -787,13 +828,14 @@ function beep(times){
   if(S.sound&&actx){try{for(let k=0;k<times;k++){const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+k*0.28;o.type='square';o.frequency.value=k===times-1?1320:880;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.2);o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+0.22)}}catch(e){}}
   try{navigator.vibrate&&navigator.vibrate([250,120,250,120,400])}catch(e){}
 }
-function startTimer(sec,label){
+function startTimer(sec,label,kind){
   unlockAudio();
-  T.total=sec;T.end=Date.now()+sec*1000;T.paused=null;T.label=label||'Pause';T.warned=false;
+  T.total=sec;T.end=Date.now()+sec*1000;T.paused=null;T.label=label||'Pause';T.warned=false;T.kind=kind||'rest';
   $('#timer').classList.remove('end');
   clearInterval(T.iv);T.iv=setInterval(tick,200);tick();
 }
-function stopTimer(){clearInterval(T.iv);T.iv=null;T.end=0;T.paused=null;$('#timer').classList.remove('run','end');$('#clock').textContent='0:00';$('#prog').style.width='0';$('#tlabel').textContent='Pause-Timer bereit';$('#tmain').textContent='Start'}
+function idleTimerLabel(){return V==='M'?'Timer bereit':'Pause-Timer bereit'}
+function stopTimer(){clearInterval(T.iv);T.iv=null;T.end=0;T.paused=null;T.kind='rest';$('#timer').classList.remove('run','end');$('#clock').textContent='0:00';$('#prog').style.width='0';$('#tlabel').textContent=idleTimerLabel();$('#tmain').textContent='Start'}
 function remaining(){return T.paused!=null?T.paused:Math.max(0,(T.end-Date.now())/1000)}
 function show(sec){const s=Math.ceil(sec);$('#clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function tick(){
@@ -803,7 +845,7 @@ function tick(){
   $('#tmain').textContent=T.paused!=null?'Weiter':'Stop';
   $('#tlabel').textContent=T.paused!=null?'Pausiert · '+T.label:T.label;
   if(r<=10.05&&r>9.8&&!T.warned&&T.total>20){T.warned=true;if(S.sound&&actx)beep(1)}
-  if(r<=0&&T.paused==null){clearInterval(T.iv);T.iv=null;tm.classList.remove('run');tm.classList.add('end');$('#clock').textContent='LOS';$('#tlabel').textContent='Pause vorbei – nächster Satz';$('#tmain').textContent='Start';T.end=0;beep(3)}
+  if(r<=0&&T.paused==null){clearInterval(T.iv);T.iv=null;tm.classList.remove('run');tm.classList.add('end');$('#clock').textContent='LOS';$('#tlabel').textContent=T.kind==='mob'?'Zeit um – fertig':'Pause vorbei – nächster Satz';$('#tmain').textContent='Start';T.end=0;beep(3)}
 }
 $('#timer').addEventListener('click',e=>{
   unlockAudio();
@@ -997,8 +1039,10 @@ function refreshLog(){if(V==='D')renderDash()}
 let CAL=null;
 function calInit(){const t=todayK(),d=pdate(t);CAL={y:d.getFullYear(),m:d.getMonth(),sel:t}}
 function chrome(){
- const t=V==='T';
- $('#timer').hidden=!t;$('.tools').hidden=!t;
+  const t=V==='T',m=V==='M';
+ $('#timer').hidden=!(t||m);$('.tools').hidden=!t;
+ $('#timer').classList.toggle('mob',m);
+ if((t||m)&&!T.end&&T.paused==null&&!$('#timer').classList.contains('end'))$('#tlabel').textContent=idleTimerLabel();
  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===V));
 }
 function entryHTML(e){
@@ -1036,7 +1080,7 @@ function renderDash(){
  let h='<div class="dash">'+ampelCard()+dashActions();
  h+='<details class="card" id="wk"><summary><span class="sumtitle">Wochenbelastung</span><span class="count">7 Tage '+fmtL(st.acute)+(st.ratio!=null?' · ×'+fmtR(st.ratio):'')+'</span></summary><div class="warm">'+detailsInner()+'</div></details>';
  h+=calHTML()+dayDetail(CAL.sel);
- h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training + Kalender) als Datei.</p><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div></div></details></div>';
+ h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training, Kalender und Mobility) als Datei.</p><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div></div></details></div>';
  const wasWk=document.querySelector('#wk')&&document.querySelector('#wk').open,wasBk=document.querySelector('#bk')&&document.querySelector('#bk').open;
  $('#main').innerHTML=h;
  if(wasWk)$('#wk').open=true;if(wasBk)$('#bk').open=true;
@@ -1068,6 +1112,7 @@ function paintSheet(){
   sh.innerHTML='<div class="sh-head"><div><h2 id="shtitle">Wie anstrengend?</h2><p class="sub">'+esc(entryLabel(e))+' · '+shortDay(e.date)+'</p></div><button class="sh-x" data-act="close" aria-label="Schließen">✕</button></div><div class="sh-body"><div class="lbl">Tipp auf eine Zahl</div>'+rpeGrid(e.rpe,'rate','data-id="'+e.id+'"')+'<div class="rpe-r">&nbsp;</div></div><div class="sh-foot"><button class="btn" data-act="close">Später</button></div>';
   return;
  }
+ if(SH.mode==='mob'){paintMobSheet();return}
  const e=SH.e,T=TY[e.type],orig=SH.id?byId(SH.id):null;
  let h='<div class="sh-head"><h2 id="shtitle">'+(SH.id?'Einheit bearbeiten':'Einheit eintragen')+'</h2><button class="sh-x" data-act="close" aria-label="Schließen">✕</button></div><div class="sh-body">';
  h+='<div class="lbl">Tag<span class="dchips"><button class="chip" data-act="dset" data-n="0">Heute</button><button class="chip" data-act="dset" data-n="-1">Gestern</button></span></div><div class="datebar"><button class="nb" data-act="dshift" data-n="-1" aria-label="Ein Tag zurück">‹</button><input type="date" id="shdate" value="'+e.date+'" aria-label="Datum"><button class="nb" data-act="dshift" data-n="1" aria-label="Ein Tag vor">›</button></div>';
@@ -1149,11 +1194,28 @@ document.addEventListener('click',e=>{
   case 'export':exportData(false);break;
   case 'copy':exportData(true);break;
   case 'import':$('#impfile').click();break;
+  case 'mpre':MF.preset=MF.preset===b.dataset.id?null:b.dataset.id;if(MF.preset)MF.area='alle';renderMobility();break;
+  case 'marea':MF.area=b.dataset.v;MF.preset=null;renderMobility();break;
+  case 'mchk':toggleMob(b.dataset.id);break;
+  case 'mtim':{const x=mobById(b.dataset.id);if(x&&x.sec)startTimer(x.sec,x.n,'mob');break}
+  case 'mreset':resetMobToday();break;
+  case 'madd':openSheet({mode:'mob',e:{name:'',area:MF.area!=='alle'?MF.area:'schulter',dose:'',sec:'',cue:''}});break;
+  case 'marea-set':if(SH&&SH.mode==='mob'){SH.e.area=b.dataset.v;paintSheet()}break;
+  case 'msave':saveMobSheet();break;
+  case 'mdel':delMob(b.dataset.id,b);break;
  }
 });
 document.addEventListener('input',e=>{
- if(!SH||SH.mode!=='form')return;
+ if(!SH)return;
  const t=e.target;
+ if(SH.mode==='mob'){
+  if(t.id==='mnname')SH.e.name=t.value;
+  else if(t.id==='mndose')SH.e.dose=t.value;
+  else if(t.id==='mnsec')SH.e.sec=t.value;
+  else if(t.id==='mncue')SH.e.cue=t.value;
+  return;
+ }
+ if(SH.mode!=='form')return;
  if(t.id==='shmin'){const v=parseInt(t.value,10);SH.e.min=isNaN(v)?null:v;SH.minTouched=true;document.querySelectorAll('#pres button').forEach(p=>p.classList.toggle('on',+p.dataset.v===SH.e.min))}
  else if(t.id==='shnote')SH.e.note=t.value;
 });
@@ -1162,7 +1224,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet()});
 
 /* ---------- Backup ---------- */
 function snapS(){return Object.assign({},S)}
-function backupJSON(){return JSON.stringify({app:'homegym',schema:5,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L}},null,1)}
+function backupJSON(){return JSON.stringify({app:'homegym',schema:6,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L,'homegym.mobility.v1':snapM()}},null,1)}
 async function exportData(copy){
  const txt=backupJSON(),name='homegym-backup-'+todayK()+'.json';
  if(copy){try{await navigator.clipboard.writeText(txt);toast('Backup in der Zwischenablage')}catch(err){toast('Kopieren nicht möglich')}return}
@@ -1175,18 +1237,150 @@ async function exportData(copy){
 }
 function importData(text){
  let p;try{p=JSON.parse(text)}catch(err){toast('Datei nicht lesbar');return}
- let s=null,l=null;
- if(p&&p.app==='homegym'&&p.data){s=p.data['homegym.v1'];l=p.data['homegym.log.v1']}
+ let s=null,l=null,m=null;
+ if(p&&p.app==='homegym'&&p.data){s=p.data['homegym.v1'];l=p.data['homegym.log.v1'];m=p.data['homegym.mobility.v1']}
  else if(p&&Array.isArray(p.sessions))s=p;
  else if(p&&Array.isArray(p.entries))l=p;
- if(!s&&!l){toast('Das ist kein Home-Gym-Backup');return}
+ if(!s&&!l&&!m){toast('Das ist kein Home-Gym-Backup');return}
  const ns=s&&s.sessions?s.sessions.length:0,nl=l&&l.entries?l.entries.length:0;
  if(!confirm('Backup einspielen?\n'+ns+' Trainings und '+nl+' Kalendereinträge. Die aktuellen Daten werden ersetzt.'))return;
- try{localStorage.setItem('homegym.preimport',JSON.stringify({ts:Date.now(),s:localStorage.getItem(KEY),l:localStorage.getItem(LKEY)}))}catch(err){}
- try{if(s)localStorage.setItem(KEY,JSON.stringify(s));if(l){l.imported=true;localStorage.setItem(LKEY,JSON.stringify(l))}}catch(err){toast('Speichern fehlgeschlagen');return}
+ try{localStorage.setItem('homegym.preimport',JSON.stringify({ts:Date.now(),s:localStorage.getItem(KEY),l:localStorage.getItem(LKEY),m:localStorage.getItem(MKEY)}))}catch(err){}
+ try{if(s)localStorage.setItem(KEY,JSON.stringify(s));if(l){l.imported=true;localStorage.setItem(LKEY,JSON.stringify(l))}if(m)localStorage.setItem(MKEY,JSON.stringify(m))}catch(err){toast('Speichern fehlgeschlagen');return}
  location.reload();
 }
 $('#impfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)importData(await f.text())});
+
+/* ---------- Mobility (v6): eigener Tab, kein Einfluss auf Log/Ampel ---------- */
+const MKEY='homegym.mobility.v1';
+const AREAS=[
+ {id:'schulter',n:'Schulter'},
+ {id:'ruecken',n:'Rücken'},
+ {id:'huefte',n:'Hüfte'},
+ {id:'knie',n:'Knie'},
+ {id:'unterarme',n:'Unterarme'}
+];
+const AREA_OK={};AREAS.forEach(a=>AREA_OK[a.id]=a.n);
+const MEX=[
+ {id:'pass',area:'schulter',n:'Schulter-Pass-Throughs',d:'2 × 10',c:'Besenstiel oder Band, Arme gestreckt. Im Bogen über den Kopf nach hinten und zurück.'},
+ {id:'chest',area:'schulter',n:'Brustöffner an Wand/Türrahmen',d:'45 s / Seite',c:'Unterarm anlegen, Brust sanft nach vorne öffnen. Schulter bleibt tief.',sec:45},
+ {id:'needle',area:'schulter',n:'Thread the Needle',d:'8 / Seite',c:'Im Vierfüßler einen Arm unter dem Körper durchschieben, Schulter Richtung Boden.'},
+ {id:'hang',area:'schulter',n:'Dead Hang',d:'2 × 30–45 s',c:'Locker an der Stange aushängen, Schultern leicht aktiv, ruhig atmen.',sec:40},
+ {id:'cat',area:'ruecken',n:'Katze-Kuh',d:'10 langsame Wdh.',c:'Im Vierfüßler Rücken rund machen, dann sanft lang strecken.'},
+ {id:'book',area:'ruecken',n:'BWS-Rotation (Open Book)',d:'8 / Seite',c:'Seitlage, Knie übereinander. Oberen Arm öffnen, Blick folgt der Hand.'},
+ {id:'child',area:'ruecken',n:"Child's Pose seitlich",d:'45 s / Seite',c:'Gesäß zu den Fersen, beide Arme zur Seite schieben, Flanke lang machen.',sec:45},
+ {id:'wgs',area:'ruecken',n:"World's Greatest Stretch",d:'5 / Seite',c:'Tiefer Ausfallschritt, Hand innen neben den Fuß, anderen Arm zur Decke drehen.'},
+ {id:'ninety',area:'huefte',n:'90/90 Hüftwechsel',d:'10 Wechsel',c:'Aufrecht sitzen, beide Knie langsam zur anderen Seite kippen.'},
+ {id:'couch',area:'huefte',n:'Couch Stretch',d:'60 s / Seite',c:'Hinteres Knie nah an Wand oder Sofa, Fuß hoch. Po fest, Becken leicht kippen.',sec:60},
+ {id:'squat',area:'huefte',n:'Tiefe Hocke halten',d:'60 s',c:'Fersen am Boden, Oberkörper aufrecht, ruhig atmen. Hände dürfen sich abstützen.',sec:60},
+ {id:'pigeon',area:'huefte',n:'Taube / Figur-4 Stretch',d:'45 s / Seite',c:'Vorderes Schienbein quer oder Knöchel aufs andere Knie, Oberkörper lang nach vorne.',sec:45},
+ {id:'ankle',area:'knie',n:'Knie zur Wand',d:'2 × 12 / Seite',c:'Ferse bleibt am Boden, Knie über die Zehen zur Wand schieben.'},
+ {id:'wallsit',area:'knie',n:'Wandsitz',d:'3 × 30–45 s',c:'Rücken an der Wand. Winkel so wählen, dass die Position angenehm bleibt.',sec:40},
+ {id:'step',area:'knie',n:'Langsame Step-Downs',d:'2 × 10 / Seite',c:'Auf einer Stufe stehen, 3 s kontrolliert absenken. Knie bleibt über dem Fuß.'},
+ {id:'tke',area:'knie',n:'TKE mit Band',d:'2 × 15 / Seite',c:'Band in der Kniekehle. Knie sauber strecken, ohne ins Hohlkreuz zu gehen.'},
+ {id:'wrist',area:'unterarme',n:'Handgelenks-Mobilisation im Vierfüßler',d:'45 s',c:'Hände aufsetzen, Gewicht sanft nach vorne, hinten und zur Seite verlagern.',sec:45},
+ {id:'forearm',area:'unterarme',n:'Unterarm-Dehnung',d:'30 s / Seite',c:'Arm strecken, Handfläche nach oben, Finger sanft Richtung Körper ziehen.',sec:30}
+];
+const MPRE=[
+ {id:'desk',n:'5 Min',s:'Schreibtisch',ids:['book','chest','couch','pass']},
+ {id:'knee',n:'5 Min',s:'Knie & Hüfte',ids:['ankle','ninety','couch','squat']},
+ {id:'full',n:'10 Min',s:'Ganzkörper',ids:['cat','book','chest','ninety','couch','ankle','squat','hang']}
+];
+let M={v:1,date:'',done:{},custom:[]};
+let MF={area:'alle',preset:null};
+function snapM(){return {v:1,date:M.date||todayK(),done:M.done||{},custom:Array.isArray(M.custom)?M.custom:[]}}
+function loadM(){
+ try{const raw=localStorage.getItem(MKEY);if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'&&!Array.isArray(p))M=Object.assign({v:1,date:'',done:{},custom:[]},p)}}catch(e){}
+ if(!M.done||typeof M.done!=='object'||Array.isArray(M.done))M.done={};
+ if(!Array.isArray(M.custom))M.custom=[];
+ M.custom=M.custom.filter(x=>x&&typeof x.id==='string'&&typeof x.name==='string'&&AREA_OK[x.area]);
+ const t=todayK();
+ if(M.date!==t){M.date=t;M.done={};saveM()}
+}
+function saveM(){try{M.v=1;M.date=todayK();localStorage.setItem(MKEY,JSON.stringify(snapM()))}catch(e){}}
+function customAsEx(x){
+ const sec=x.sec==null||x.sec===''?null:Math.round(+x.sec);
+ return {id:x.id,area:x.area,n:x.name,d:x.dose||(sec?sec+' s':''),c:x.cue||'',sec:sec&&sec>0?Math.min(sec,600):null,own:true};
+}
+function allMob(){return MEX.concat(M.custom.map(customAsEx))}
+function mobById(id){return allMob().find(x=>x.id===id)||null}
+function mobDoneCount(){const ids=new Set(allMob().map(x=>x.id));return Object.keys(M.done).filter(id=>M.done[id]&&ids.has(id)).length}
+function visibleMob(){
+ const all=allMob();
+ if(MF.preset){
+  const p=MPRE.find(x=>x.id===MF.preset);if(!p)return all;
+  return p.ids.map(id=>all.find(x=>x.id===id)).filter(Boolean);
+ }
+ if(MF.area&&MF.area!=='alle')return all.filter(x=>x.area===MF.area);
+ return all;
+}
+function mxCard(x){
+ const done=!!M.done[x.id];
+ return `<article class="mx ${done?'done':''}" data-id="${esc(x.id)}"><div><b>${esc(x.n)}${x.own?'<span class="own">eigene</span>':''}</b>${x.d?`<span class="dose">${esc(x.d)}</span>`:''}${x.c?`<div class="cue">${esc(x.c)}</div>`:''}</div><div class="mx-act">${x.sec?`<button class="mx-t" data-act="mtim" data-id="${esc(x.id)}" aria-label="Timer ${x.sec} Sekunden">${x.sec} s</button>`:''}<button class="mx-c" data-act="mchk" data-id="${esc(x.id)}" aria-pressed="${done}" aria-label="${esc(x.n)} ${done?'offen':'erledigt'}">${CHECK}</button>${x.own?`<button class="mx-d" data-act="mdel" data-id="${esc(x.id)}">Löschen</button>`:''}</div></article>`;
+}
+function renderMobility(){
+ loadM();
+ $('#title').textContent='Mobility';
+ $('#focus').textContent='Kurze Einheiten zwischendurch';
+ const n=mobDoneCount(),list=visibleMob(),pre=MPRE.find(p=>p.id===MF.preset);
+ let h='<div class="mobp"><p class="mhint">Ein paar Minuten reichen. Ruhig atmen, Dehnung spüren, ohne Druck.</p>';
+ h+='<div class="lbl" style="margin-top:0">Schnell-Routinen<span class="hint">Zwischendurch</span></div><div class="mpre" role="group" aria-label="Schnell-Routinen">'+MPRE.map(p=>`<button data-act="mpre" data-id="${p.id}" aria-pressed="${MF.preset===p.id}"><b>${esc(p.n)}</b><small>${esc(p.s)}</small></button>`).join('')+'</div></div>';
+ h+='<div class="lbl">Bereich</div><div class="mfil" role="group" aria-label="Bereich">'+[['alle','Alle']].concat(AREAS.map(a=>[a.id,a.n])).map(p=>`<button class="chip" data-act="marea" data-v="${p[0]}" aria-pressed="${!MF.preset&&MF.area===p[0]}">${p[1]}</button>`).join('')+'</div>';
+ h+=`<div class="mstat"><span>${n} erledigt heute</span>${n?'<button data-act="mreset">Zurücksetzen</button>':''}</div>`;
+ if(pre)h+=`<div class="info" style="margin-bottom:12px"><b>${esc(pre.n)} ${esc(pre.s)}</b> · ${list.length} Übungen. Nochmal tippen, um alle zu sehen.</div>`;
+ if(!list.length)h+='<div class="empty">Keine Übungen in diesem Bereich.</div>';
+ else if(MF.preset|| (MF.area&&MF.area!=='alle')){
+  h+='<section class="card msec">'+list.map(mxCard).join('')+'</section>';
+ }else{
+  AREAS.forEach(a=>{
+   const xs=list.filter(x=>x.area===a.id);if(!xs.length)return;
+   h+=`<div class="lbl">${esc(a.n)}</div><section class="card msec">${xs.map(mxCard).join('')}</section>`;
+  });
+ }
+ h+='<button class="ghost madd" data-act="madd">+ Übung</button>';
+ $('#main').innerHTML=h;
+}
+function toggleMob(id){
+ if(!mobById(id))return;
+ loadM();
+ if(M.done[id])delete M.done[id];else M.done[id]=true;
+ saveM();
+ const y=window.scrollY;renderMobility();window.scrollTo(0,y);
+}
+function resetMobToday(){
+ loadM();M.done={};saveM();
+ const y=window.scrollY;renderMobility();window.scrollTo(0,y);toast('Heute zurückgesetzt');
+}
+function paintMobSheet(){
+ const sh=$('#sheet'),e=SH.e,old=sh.querySelector('.sh-body'),st=old?old.scrollTop:0;
+ let h='<div class="sh-head"><h2 id="shtitle">Eigene Übung</h2><button class="sh-x" data-act="close" aria-label="Schließen">✕</button></div><div class="sh-body">';
+ h+='<div class="lbl">Name</div><input class="notein" id="mnname" maxlength="60" placeholder="z. B. Nacken locker kreisen" value="'+esc(e.name||'')+'">';
+ h+='<div class="lbl">Bereich</div><div class="mfil">'+AREAS.map(a=>'<button class="chip" data-act="marea-set" data-v="'+a.id+'" aria-pressed="'+(e.area===a.id)+'">'+a.n+'</button>').join('')+'</div>';
+ h+='<div class="lbl">Dauer / Wdh.</div><input class="notein" id="mndose" maxlength="40" placeholder="z. B. 8 / Seite oder 45 s" value="'+esc(e.dose||'')+'">';
+ h+='<div class="lbl">Timer<span class="hint">optional · Sekunden</span></div><input class="notein" id="mnsec" type="number" inputmode="numeric" min="5" max="600" placeholder="z. B. 45" value="'+esc(e.sec==null?'':e.sec)+'">';
+ h+='<div class="lbl">Kurzer Hinweis<span class="hint">optional</span></div><input class="notein" id="mncue" maxlength="140" placeholder="1 kurzer Satz zur Ausführung" value="'+esc(e.cue||'')+'">';
+ h+='</div><div class="sh-foot"><button class="btn pri" data-act="msave">Speichern</button></div>';
+ sh.innerHTML=h;
+ const nb=sh.querySelector('.sh-body');if(nb)nb.scrollTop=st;
+}
+function saveMobSheet(){
+ if(!SH||SH.mode!=='mob')return;
+ const e=SH.e,name=(e.name||'').trim();
+ if(!name){toast('Bitte einen Namen eintippen');return}
+ const area=AREA_OK[e.area]?e.area:'schulter';
+ let sec=null;if(e.sec!==''&&e.sec!=null){const n=Math.round(+e.sec);if(n>=5&&n<=600)sec=n;else{toast('Timer: 5 bis 600 Sekunden');return}}
+ const dose=(e.dose||'').trim()||(sec?sec+' s':'');
+ loadM();
+ M.custom.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name:name,area:area,dose:dose,sec:sec,cue:(e.cue||'').trim()});
+ saveM();closeSheet();renderMobility();toast('Übung gespeichert');
+}
+function delMob(id,btn){
+ const x=M.custom.find(c=>c.id===id);if(!x)return;
+ if(btn&&!btn.dataset.armed){btn.dataset.armed=1;btn.textContent='Sicher?';setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent='Löschen'}},3000);return}
+ loadM();
+ M.custom=M.custom.filter(c=>c.id!==id);delete M.done[id];saveM();
+ renderMobility();toast('Übung gelöscht');
+}
+loadM();
 
 render();
 })();
