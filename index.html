@@ -1,41 +1,33 @@
 <!doctype html>
-<html lang="de">
+<html lang="de-AT" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0e1013;color:#ecebe6}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="theme-color" content="#0e1013">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Gym">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Home Gym Training v6</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Home Gym Training v7</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f2f1ec;--surface:#ffffff;--surface2:#f7f6f2;--fg:#15171a;--muted:#5d626a;--line:#dcd9d0;
-  --accent:#1d5bbf;--accent-fg:#ffffff;--accent-soft:#e3ecfa;--ok:#2c8549;--ok-soft:#e2f2e7;--warn:#b9470f;--warn-soft:#fbe9df;
-  --p20:#1d5bbf;--p15:#e0b21b;--p10:#2c8549;--p5:#f4f4f2;--p25:#c62828;--p125:#9aa1aa;--plate-edge:#00000033;
-  --shadow:0 1px 2px #0000000d,0 4px 14px #00000010;
+  --bg:#0e1013;--surface:#171a1f;--surface2:#1d2127;--fg:#ecebe6;--muted:#959ca6;--line:#2a2f37;
+  --accent:#4d8dff;--accent-fg:#06122a;--accent-soft:#16243d;--ok:#4cc27a;--ok-soft:#14291c;--warn:#ff8f57;--warn-soft:#33200f;
+  --p20:#1d5bbf;--p15:#e0b21b;--p10:#2c8549;--p5:#e9e9e6;--p25:#c62828;--p125:#9aa1aa;--plate-edge:#ffffff22;
+  --shadow:0 1px 2px #00000040;
   --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1013;--surface:#171a1f;--surface2:#1d2127;--fg:#ecebe6;--muted:#959ca6;--line:#2a2f37;
-  --accent:#4d8dff;--accent-fg:#06122a;--accent-soft:#16243d;--ok:#4cc27a;--ok-soft:#14291c;--warn:#ff8f57;--warn-soft:#33200f;
-  --p5:#e9e9e6;--plate-edge:#ffffff22;--shadow:0 1px 2px #00000040;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1013;--surface:#171a1f;--surface2:#1d2127;--fg:#ecebe6;--muted:#959ca6;--line:#2a2f37;
-  --accent:#4d8dff;--accent-fg:#06122a;--accent-soft:#16243d;--ok:#4cc27a;--ok-soft:#14291c;--warn:#ff8f57;--warn-soft:#33200f;
-  --p5:#e9e9e6;--plate-edge:#ffffff22;--shadow:0 1px 2px #00000040;color-scheme:dark}
+  color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 190px}
@@ -158,8 +150,7 @@ details.card>summary::-webkit-details-marker{display:none}
 
 /* ===== v3: Trainingskalender & Belastungs-Ampel ===== */
 :root{--c-kraft:var(--accent);--c-rouvy:#8250d4;--c-pendeln:#119a9a;--c-mtb:#2c8549;--c-sonst:#8d939c;--bad:#c62828;--bad-soft:#fbe3e3;--amber:#e8871e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--c-rouvy:#a98bf0;--c-pendeln:#3fc4c4;--c-mtb:#4cc27a;--c-sonst:#8d939c;--bad:#ff6b6b;--bad-soft:#3a1717;--amber:#ffa24a}}
-:root[data-theme="dark"]{--c-rouvy:#a98bf0;--c-pendeln:#3fc4c4;--c-mtb:#4cc27a;--bad:#ff6b6b;--bad-soft:#3a1717;--amber:#ffa24a}
+:root{--c-rouvy:#a98bf0;--c-pendeln:#3fc4c4;--c-mtb:#4cc27a;--c-sonst:#8d939c;--bad:#ff6b6b;--bad-soft:#3a1717;--amber:#ffa24a}
 .tabs{grid-template-columns:.8fr .8fr .8fr 1.3fr 1.1fr;gap:4px}
 .tab{padding:9px 2px}.tab.wide{font-size:18px}.tab.wide small{font-size:10px}
 .hint{font-size:12px;color:var(--muted);font-weight:400}
@@ -372,6 +363,28 @@ details.card>summary .count{white-space:nowrap}
 .msel{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:15px var(--text);padding:0 12px}
 .timer.mob .presets{display:none}
 @media (max-width:380px){.tab{font-size:14.5px}.tab small{font-size:8.5px}.mpre button b{font-size:14.5px}}
+
+/* ===== v7: klarere Hierarchie, Übungs-Erklärungen ===== */
+h1{font-size:38px}
+.wrap{padding-block:16px 190px}
+.tabs{margin:12px 0 16px}
+.tab small{font-size:10px}
+.sec{margin:18px 0 8px}
+.how{margin:8px 0 2px;border-top:1px solid var(--line);padding-top:6px}
+.how>summary{list-style:none;cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:13.5px;font-weight:700;color:var(--accent)}
+.how>summary::-webkit-details-marker{display:none}
+.how ol{margin:4px 0 8px;padding-left:18px;font-size:13.5px}
+.how li{margin:0 0 4px}
+.how .miss{margin:0 0 8px;font-size:13px;color:var(--warn)}
+.how .vid{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-weight:700;font-size:13.5px;background:var(--accent-soft)}
+.mob .how,.mx .how,.checkwrap .how{grid-column:1/-1}
+.mob{align-items:start}
+.checkwrap{border-top:1px solid var(--line)}
+.checkwrap .check{border-top:0}
+.startlink{display:block;margin-top:10px;color:var(--accent);font-weight:700;text-decoration:none}
+.startlink small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.foot{margin-top:18px;text-align:center}
+.foot a{color:var(--muted);font-size:13px}
 </style>
 
 <div class="wrap">
@@ -388,10 +401,10 @@ details.card>summary .count{white-space:nowrap}
   </header>
 
   <nav class="tabs" role="tablist">
-    <button class="tab" role="tab" data-v="D">Dashboard<small>Ampel · Kalender</small></button>
+    <button class="tab" role="tab" data-v="D">Heute<small>Ampel · Kalender</small></button>
     <button class="tab" role="tab" data-v="T">Training<small>Tag A · B · C</small></button>
     <button class="tab" role="tab" data-v="H">Verlauf<small>Kraft</small></button>
-    <button class="tab" role="tab" data-v="M">Mobility<small>Dehnen · Quickies</small></button>
+    <button class="tab" role="tab" data-v="M">Mobility<small>Dehnen</small></button>
   </nav>
 
   <main id="main"></main>
@@ -513,6 +526,61 @@ const STRETCH=[
  {id:'ham',f:'ham',n:'Beinbeuger liegend',d:'2× 45 s pro Seite',c:'Gurt oder Handtuch um den Fuß, Bein gestreckt hochziehen, anderes Bein bleibt am Boden.'}
 ];
 const SS_NAME={'1':'Supersatz 1','2':'Supersatz 2','3':'Supersatz 3','4':'Supersatz 4'};
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const EXPLAIN={
+ hpc:{cues:['Stange hängt über den Knien, Rücken lang.','Explosiv strecken und die Stange auf die Schultern ziehen.','Weich landen, dann kontrolliert ablegen.'],miss:'Nicht mit rundem Rücken ziehen.',q:'hang power clean anleitung'},
+ sq:{cues:['Stange auf dem oberen Rücken, Füße etwa schulterbreit.','Hüfte und Knie gleichzeitig beugen, Brust oben.','Über die ganze Fußsohle wieder hoch.'],miss:'Knie nicht nach innen fallen lassen.',q:'back squat anleitung'},
+ bp:{cues:['Schulterblätter zusammen, Füße fest am Boden.','Stange zur unteren Brust senken.','Kontrolliert hochdrücken.'],miss:'Po nicht von der Bank heben.',q:'bankdrücken anleitung'},
+ pu:{cues:['Schulterbreit greifen, Körper ruhig halten.','Brust Richtung Stange ziehen.','Kontrolliert absenken, nicht fallen lassen.'],miss:'Nicht mit Schwung kicken.',q:'klimmzug anleitung'},
+ dh:{cues:['An der Stange hängen, Arme gestreckt.','Schultern leicht aktiv, ruhig atmen.','Griff so lange halten wie geplant.'],miss:'Nicht komplett passiv in den Schultern hängen.',q:'dead hang anleitung'},
+ ro:{cues:['Kniend oder stehend, Rad oder Stange vor dir.','Bauch fest, langsam nach vorne rollen.','Nur so weit, wie der Rücken neutral bleibt.'],miss:'Nicht ins Hohlkreuz gehen.',q:'ab rollout anleitung'},
+ bj:{cues:['Kurz in die Hocke, Arme nach hinten.','Explosiv nach vorne springen.','Weich landen und stehen bleiben.'],miss:'Nicht unkontrolliert nach vorne kippen.',q:'standing broad jump anleitung'},
+ dl:{cues:['Stange über der Mitte des Fußes, Schienbeine nah.','Rücken lang, Brust stolz, dann Boden wegdrücken.','Hüfte und Knie gleichzeitig strecken.'],miss:'Stange nicht vom Körper wegpendeln lassen.',q:'kreuzheben anleitung'},
+ ohp:{cues:['Stange auf den Schultern, Po und Bauch fest.','Gerade nach oben drücken, Kopf leicht zurück.','Stange über der Mitte des Fußes arretieren.'],miss:'Nicht stark ins Hohlkreuz ausweichen.',q:'overhead press anleitung'},
+ fw:{cues:['Schwere Griffe seitlich halten, aufrecht stehen.','Kurze, ruhige Schritte, Schultern tief.','Bauch fest, gleichmäßig atmen.'],miss:'Nicht zur Seite kippen.',q:'farmer walk anleitung'},
+ rr:{cues:['Ringe greifen, Körper als Linie.','Brust zu den Ringen ziehen.','Schulterblätter zusammen, langsam zurück.'],miss:'Hüfte nicht durchhängen lassen.',q:'ring row anleitung'},
+ nc:{cues:['Fersen fixieren, Hüfte gestreckt.','Langsam nach vorne absenken.','Mit den Händen abfangen und zurückhelfen.'],miss:'Nicht in der Hüfte einknicken.',q:'nordic curl anleitung'},
+ fs:{cues:['Stange vorne auf den Schultern, Ellbogen hoch.','Aufrecht in die Hocke gehen.','Über die ganze Fußsohle aufstehen.'],miss:'Ellbogen nicht absinken lassen.',q:'front squat anleitung'},
+ bss:{cues:['Hinterer Fuß erhöht, vorderer Fuß fest.','Langsam absenken, vorderes Knie über dem Fuß.','Über die vordere Ferse hochdrücken.'],miss:'Nicht mit dem vorderen Knie nach innen kippen.',q:'bulgarian split squat anleitung'},
+ row:{cues:['Hüfte nach hinten, Rücken lang.','Stange zum Bauch ziehen.','Schulterblätter zusammen, kontrolliert senken.'],miss:'Nicht mit Schwung aus dem Rücken reißen.',q:'barbell row anleitung'},
+ dip:{cues:['Ringe stabil neben dem Körper.','Kontrolliert absenken, Schultern tief.','Wieder hochdrücken, ohne zu schwingen.'],miss:'Nicht die Schultern hochziehen.',q:'ring dips anleitung'},
+ lm:{cues:['Stange in beiden Händen, Arme lang.','Rotation aus Hüfte und Rumpf.','Kontrolliert zur anderen Seite.'],miss:'Nicht nur aus den Armen drehen.',q:'landmine rotation anleitung'},
+ ninety:{cues:['Aufrecht sitzen, beide Beine 90 Grad.','Knie langsam zur anderen Seite kippen.','Oberkörper bleibt möglichst ruhig.'],miss:'Nicht mit Schwung umfallen.',q:'90 90 hip switch anleitung'},
+ wgs:{cues:['Tiefer Ausfallschritt, Hand innen neben den Fuß.','Anderen Arm zur Decke drehen.','Blick folgt der Hand.'],miss:'Vorderes Knie nicht nach innen kippen.',q:'worlds greatest stretch anleitung'},
+ hipflex:{cues:['Halbkniend, Po anspannen.','Becken leicht nach hinten kippen.','Dehnung vorne an Hüfte und Oberschenkel spüren.'],miss:'Nicht ins Hohlkreuz gehen.',q:'half kneeling hip flexor stretch'},
+ ankle:{cues:['Ferse bleibt am Boden.','Knie über die Zehen zur Wand schieben.','Abstand nur so weit, wie die Ferse unten bleibt.'],miss:'Ferse nicht abheben.',q:'knee to wall ankle mobility'},
+ disl:{cues:['Besenstiel oder Band breit greifen.','Arme gestreckt im Bogen über den Kopf.','Langsam nach hinten und zurück.'],miss:'Nicht mit gebeugten Armen reißen.',q:'shoulder dislocates anleitung'},
+ cossack:{cues:['Breiter Stand, auf ein Bein absinken.','Anderes Bein gestreckt, Zehen hoch.','Kontrolliert zur Mitte zurück.'],miss:'Ferse des gebeugten Beins nicht abheben.',q:'cossack squat anleitung'},
+ swing:{cues:['An der Wand halten, Standbein ruhig.','Anderes Bein locker vor und zurück schwingen.','Amplitude langsam steigern.'],miss:'Nicht mit dem Oberkörper mitwippen.',q:'leg swings warm up'},
+ tspine:{cues:['Vierfüßler, Hand an den Kopf.','Ellbogen erst nach unten, dann zur Decke.','Becken bleibt ruhig.'],miss:'Nicht die Hüfte mitdrehen.',q:'quadruped t spine rotation'},
+ wallsit:{cues:['Rücken an der Wand, Füße etwas vor.','Knie über den Füßen, Gewicht auf den Fersen.','Ruhig atmen und die Position halten.'],miss:'Knie nicht nach innen fallen lassen.',q:'wall sit anleitung'},
+ stepdown:{cues:['Auf einer Stufe stehen.','3 Sekunden kontrolliert absenken.','Knie bleibt über dem Fuß.'],miss:'Nicht ungebremst nach unten fallen.',q:'step down exercise anleitung'},
+ tke:{cues:['Band in der Kniekehle, leichter Zug.','Knie sauber strecken.','Oberschenkel arbeitet, Hüfte bleibt ruhig.'],miss:'Nicht ins Hohlkreuz ausweichen.',q:'terminal knee extension band'},
+ couch:{cues:['Hinteres Knie nah an Wand oder Sofa.','Hinterer Fuß hoch, Po fest.','Becken leicht nach hinten kippen.'],miss:'Nicht ins Hohlkreuz gehen.',q:'couch stretch anleitung'},
+ ham:{cues:['Rückenlage, Gurt oder Handtuch um den Fuß.','Bein gestreckt hochziehen.','Anderes Bein bleibt am Boden.'],miss:'Knie nicht stark beugen.',q:'supine hamstring stretch'},
+ air:{cues:['Füße schulterbreit, Zehen leicht nach außen.','Po nach hinten, Brust oben.','Kontrolliert wieder hoch.'],miss:'Knie nicht nach innen kippen.',q:'bodyweight squat anleitung'},
+ 'bar-rdl':{cues:['Leere Stange vor den Oberschenkeln.','Po nach hinten, Stange nah am Körper.','Aufrichten und Po anspannen.'],miss:'Rücken nicht rund machen.',q:'barbell romanian deadlift anleitung'},
+ 'bar-fs':{cues:['Leere Stange vorne auf den Schultern.','Ellbogen hoch, aufrecht hocken.','Kontrolliert aufstehen.'],miss:'Ellbogen nicht absinken lassen.',q:'front squat empty bar'},
+ 'bar-ohp':{cues:['Leere Stange auf den Schultern.','Bauch fest, gerade nach oben drücken.','Kontrolliert zurück auf die Schultern.'],miss:'Nicht ins Hohlkreuz ausweichen.',q:'overhead press empty bar'},
+ 'bar-hpc':{cues:['Leere Stange über den Knien.','Explosiv strecken und auf die Schultern ziehen.','Weich landen.'],miss:'Nicht mit rundem Rücken ziehen.',q:'hang power clean empty bar'},
+ 'ninety-hold':{cues:['90/90 sitzen, Oberkörper aufrecht.','Leicht über das vordere Schienbein lehnen.','Ruhig atmen und halten.'],miss:'Nicht den Rücken rund ziehen.',q:'90 90 hip stretch'},
+ pass:{cues:['Besenstiel oder Band, Arme gestreckt.','Im Bogen über den Kopf nach hinten.','Langsam zurück.'],miss:'Nicht mit gebeugten Armen reißen.',q:'shoulder pass throughs'},
+ chest:{cues:['Unterarm an Wand oder Türrahmen.','Brust sanft nach vorne öffnen.','Schulter bleibt tief.'],miss:'Nicht die Schulter nach vorne ziehen.',q:'doorway chest stretch'},
+ needle:{cues:['Im Vierfüßler einen Arm unter dem Körper durchschieben.','Schulter Richtung Boden.','Langsam zurück.'],miss:'Nicht die Hüfte verdrehen.',q:'thread the needle stretch'},
+ hang:{cues:['Locker an der Stange hängen.','Schultern leicht aktiv.','Ruhig atmen.'],miss:'Nicht komplett in den Schultern durchhängen.',q:'dead hang mobility'},
+ cat:{cues:['Im Vierfüßler Rücken rund machen.','Dann sanft lang strecken.','Bewegung aus dem ganzen Rücken.'],miss:'Nicht ins Hohlkreuz fallen.',q:'cat cow stretch anleitung'},
+ book:{cues:['Seitlage, Knie übereinander.','Oberen Arm öffnen.','Blick folgt der Hand.'],miss:'Knie nicht auseinanderfallen lassen.',q:'open book t spine rotation'},
+ child:{cues:['Gesäß zu den Fersen.','Beide Arme zur Seite schieben.','Flanke lang machen.'],miss:'Nicht den Atem anhalten.',q:'childs pose side stretch'},
+ squat:{cues:['Tiefe Hocke, Fersen am Boden.','Oberkörper aufrecht.','Hände dürfen sich abstützen.'],miss:'Fersen nicht abheben.',q:'deep squat hold'},
+ pigeon:{cues:['Vorderes Schienbein quer oder Knöchel aufs andere Knie.','Oberkörper lang nach vorne.','Hüfte möglichst gerade halten.'],miss:'Nicht die Hüfte stark verdrehen.',q:'figure 4 stretch anleitung'},
+ step:{cues:['Auf einer Stufe stehen.','3 Sekunden kontrolliert absenken.','Knie bleibt über dem Fuß.'],miss:'Nicht ungebremst nach unten fallen.',q:'step down exercise anleitung'},
+ wrist:{cues:['Hände aufsetzen, Finger nach vorne.','Gewicht sanft nach vorne, hinten und zur Seite.','Druck nur so weit wie angenehm.'],miss:'Nicht ruckartig belasten.',q:'wrist mobility quadruped'},
+ forearm:{cues:['Arm strecken, Handfläche nach oben.','Finger sanft Richtung Körper ziehen.','Schulter tief halten.'],miss:'Nicht ruckartig ziehen.',q:'forearm stretch anleitung'}
+};
+function howHTML(id){
+  const e=EXPLAIN[id];if(!e)return '';
+  return `<details class="how"><summary>So geht's</summary><ol>${e.cues.map(c=>'<li>'+esc(c)+'</li>').join('')}</ol><p class="miss"><b>Häufiger Fehler:</b> ${esc(e.miss)}</p><a class="vid" href="${yt(e.q)}" target="_blank" rel="noopener noreferrer">Video ansehen</a></details>`;
+}
 
 /* ---------- Storage ---------- */
 const KEY='homegym.v1';
@@ -628,7 +696,7 @@ function feelBlock(){
   return h+'</div>';
 }
 function render(){
-  $('#dateline').textContent='Home Gym v6 · '+today();
+  $('#dateline').textContent='Home Gym v7 · '+new Date().toLocaleDateString('de-AT',{day:'numeric',month:'short'});
   chrome();
   if(V==='D')return renderDash();
   if(V==='H')return renderHistory();
@@ -648,7 +716,7 @@ function renderTraining(){
     [[.5,5],[.7,3],[.85,2]].map(([p,r])=>`<div class="wset"><b>${fmt(r25(mw*p))}</b><span>${r}× · ${p*100} %</span></div>`).join('')+'</div>';
   }else warmSets=`<h4>Aufwärmsätze</h4><p class="note">2–3 Sätze mit 50 / 70 / 85 % – erscheinen hier, sobald bei ${esc(mainEx.name)} ein Gewicht steht.</p>`;
   const wdone=ids.filter(id=>wm[id]).length;
-  let h=dayPick()+feelBlock()+`<section><details class="card" ${wdone<ids.length?'open':''}><summary><span class="sumtitle">Aufwärmen</span><span class="count wcount">${wdone}/${ids.length} · ca. 12 min</span></summary><div class="warm">
+  let h=dayPick()+feelBlock()+`<section><details class="card"><summary><span class="sumtitle">Aufwärmen</span><span class="count wcount">${wdone}/${ids.length} · ca. 12 min</span></summary><div class="warm">
    <div class="info">Vor dem Training nur <b>dynamisch</b> mobilisieren, kurze Positionen. Lange Dehnung kommt danach (unten). Tipp auf eine Skizze vergrößert sie.</div>
    <h4>Mobilisation · ~6 min</h4>${WARM_MOB(S.day).map(k=>mob(k,wm)).join('')}${chk(WARM_AIR.n,WARM_AIR.id,wm)}
    <h4 class="prep">Knie-Vorbereitung · ~4 min</h4>${KNEE[S.day].map(k=>mob(k,wm)).join('')}
@@ -666,13 +734,13 @@ function renderTraining(){
    <div class="row" style="justify-content:center"><button class="ghost" id="resetDay">Eingaben zurücksetzen</button></div></section>`;
   $('#main').innerHTML=h;
 }
-function mob(k,wm){const m=MOB[k];return `<div class="mob ${wm[k]?'done':''}">${svgFig(k)}<div><b>${esc(m.n)}</b><span class="dose">${m.d}</span><div class="cue">${esc(m.c)}</div></div><input type="checkbox" data-w="${k}" ${wm[k]?'checked':''} aria-label="${esc(m.n)} erledigt"></div>`}
+function mob(k,wm){const m=MOB[k];return `<div class="mob ${wm[k]?'done':''}">${svgFig(k)}<div><b>${esc(m.n)}</b><span class="dose">${m.d}</span><div class="cue">${esc(m.c)}</div>${howHTML(k)}</div><input type="checkbox" data-w="${k}" ${wm[k]?'checked':''} aria-label="${esc(m.n)} erledigt"></div>`}
 function weekCard(){return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Wochenrhythmus</span><span class="wkcount">Mo · Mi · Fr</span></summary><div class="warm"><div class="info"><b>Kraft</b> z. B. Mo (A) · Mi (B) · Fr (C), mindestens ein Ruhetag zwischen den Krafttagen.</div><div class="info"><b>Rouvy:</b> 1× hart an der Schwelle (nicht am Tag vor einem Krafttag), 1× locker Grundlage (Zone 2).</div><div class="info"><b>Ab Februar:</b> auf 2 Krafttage reduzieren, mehr Schnellkraft und Kraftausdauer.</div></div></details></section>`}
 function stretchCard(){
   const cm=coolState(S.day),done=STRETCH.filter(s=>cm[s.id]).length;
-  return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Dehnen danach</span><span class="count ccount">${done}/${STRETCH.length} · ~5 min</span></summary><div class="warm"><div class="info">Nach dem Training, nach dem Biken oder abends. Ruhig atmen, Dehnung deutlich spüren, aber kein Schmerz. Regelmäßigkeit bringt mehr als Intensität.</div>${STRETCH.map(s=>`<div class="mob ${cm[s.id]?'done':''}">${svgFig(s.f)}<div><b>${esc(s.n)}</b><span class="dose">${s.d}</span><div class="cue">${esc(s.c)}</div></div><input type="checkbox" data-c="${s.id}" ${cm[s.id]?'checked':''} aria-label="${esc(s.n)} erledigt"></div>`).join('')}</div></details></section>`;
+  return `<section style="margin-top:14px"><details class="card"><summary><span class="sumtitle">Dehnen danach</span><span class="count ccount">${done}/${STRETCH.length} · ~5 min</span></summary><div class="warm"><div class="info">Nach dem Training, nach dem Biken oder abends. Ruhig atmen, Dehnung deutlich spüren, aber kein Schmerz. Regelmäßigkeit bringt mehr als Intensität.</div>${STRETCH.map(s=>`<div class="mob ${cm[s.id]?'done':''}">${svgFig(s.f)}<div><b>${esc(s.n)}</b><span class="dose">${s.d}</span><div class="cue">${esc(s.c)}</div>${howHTML(s.id)}</div><input type="checkbox" data-c="${s.id}" ${cm[s.id]?'checked':''} aria-label="${esc(s.n)} erledigt"></div>`).join('')}</div></details></section>`;
 }
-function chk(t,id,wm){return `<label class="check ${wm[id]?'done':''}"><input type="checkbox" data-w="${id}" ${wm[id]?'checked':''}><span>${esc(t)}</span></label>`}
+function chk(t,id,wm){return `<div class="checkwrap"><label class="check ${wm[id]?'done':''}"><input type="checkbox" data-w="${id}" ${wm[id]?'checked':''}><span>${esc(t)}</span></label>${howHTML(id)}</div>`}
 function exCard(ex,sets){
   const r=S.rec[ex.id],sg=ex.light?{tag:'info',txt:ex.lw<1?'Leicht · ca. −10 %':'Leicht · gleiches Gewicht, explosiv'}:suggest(ex);
   const tagPill=sg.tag?`<span class="pill ${sg.tag}">${sg.tag==='up'?'↑ ':sg.tag==='down'?'↓ ':''}${sg.txt}</span>`:'';
@@ -691,7 +759,7 @@ function exCard(ex,sets){
   return `<article class="card ex" id="ex-${ex.id}">
    <div class="exhead"><h3 class="exname">${ex.ss?`<span class="tag">${ex.ss}</span>`:''}${esc(ex.name)}</h3>
    <div class="scheme">${ex.sets}×${esc(ex.target)}<small>${restTxt}</small></div></div>
-   <p class="note">${esc(ex.note)}</p>${last}
+   <p class="note">${esc(ex.note)}</p>${howHTML(ex.id)}${last}
    <div class="sets">${rows}</div>
    ${ex.bar?`<div class="plates" data-pl="${ex.id}">${platesHTML(firstKg(sets))}</div>`:''}
   </article>`;
@@ -1075,12 +1143,12 @@ function calHTML(){
 }
 function renderDash(){
  if(!CAL)calInit();
- $('#title').textContent='Dashboard';$('#focus').textContent='';
+ $('#title').textContent='Heute';$('#focus').textContent='Ampel, nächstes Training, Kalender';
  const st=stats();
  let h='<div class="dash">'+ampelCard()+dashActions();
  h+='<details class="card" id="wk"><summary><span class="sumtitle">Wochenbelastung</span><span class="count">7 Tage '+fmtL(st.acute)+(st.ratio!=null?' · ×'+fmtR(st.ratio):'')+'</span></summary><div class="warm">'+detailsInner()+'</div></details>';
- h+=calHTML()+dayDetail(CAL.sel);
- h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training, Kalender und Mobility) als Datei.</p><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div></div></details></div>';
+ h+='<div class="lbl sec">Kalender</div>'+calHTML()+dayDetail(CAL.sel);
+ h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training, Kalender und Mobility) als Datei.</p><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div><a class="startlink" href="./einstieg/">Einstieg teilen<small>Eigene App für kurze Einheiten: '+esc(startShareUrl())+'</small></a><div class="row"><button class="ghost" data-act="copystart">Link kopieren</button></div></div></details></div>';
  const wasWk=document.querySelector('#wk')&&document.querySelector('#wk').open,wasBk=document.querySelector('#bk')&&document.querySelector('#bk').open;
  $('#main').innerHTML=h;
  if(wasWk)$('#wk').open=true;if(wasBk)$('#bk').open=true;
@@ -1194,6 +1262,7 @@ document.addEventListener('click',e=>{
   case 'export':exportData(false);break;
   case 'copy':exportData(true);break;
   case 'import':$('#impfile').click();break;
+  case 'copystart':copyStartLink();break;
   case 'mpre':MF.preset=MF.preset===b.dataset.id?null:b.dataset.id;if(MF.preset)MF.area='alle';renderMobility();break;
   case 'marea':MF.area=b.dataset.v;MF.preset=null;renderMobility();break;
   case 'mchk':toggleMob(b.dataset.id);break;
@@ -1224,7 +1293,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet()});
 
 /* ---------- Backup ---------- */
 function snapS(){return Object.assign({},S)}
-function backupJSON(){return JSON.stringify({app:'homegym',schema:6,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L,'homegym.mobility.v1':snapM()}},null,1)}
+function startShareUrl(){try{return new URL('./einstieg/',location.href).href}catch(e){return 'https://fink-digital.github.io/home-gym/einstieg/'}}
+async function copyStartLink(){const u=startShareUrl();try{await navigator.clipboard.writeText(u);toast('Einstieg-Link kopiert')}catch(e){toast(u)}}
+function backupJSON(){return JSON.stringify({app:'homegym',schema:7,exportedAt:new Date().toISOString(),data:{'homegym.v1':snapS(),'homegym.log.v1':L,'homegym.mobility.v1':snapM()}},null,1)}
 async function exportData(copy){
  const txt=backupJSON(),name='homegym-backup-'+todayK()+'.json';
  if(copy){try{await navigator.clipboard.writeText(txt);toast('Backup in der Zwischenablage')}catch(err){toast('Kopieren nicht möglich')}return}
@@ -1315,7 +1386,7 @@ function visibleMob(){
 }
 function mxCard(x){
  const done=!!M.done[x.id];
- return `<article class="mx ${done?'done':''}" data-id="${esc(x.id)}"><div><b>${esc(x.n)}${x.own?'<span class="own">eigene</span>':''}</b>${x.d?`<span class="dose">${esc(x.d)}</span>`:''}${x.c?`<div class="cue">${esc(x.c)}</div>`:''}</div><div class="mx-act">${x.sec?`<button class="mx-t" data-act="mtim" data-id="${esc(x.id)}" aria-label="Timer ${x.sec} Sekunden">${x.sec} s</button>`:''}<button class="mx-c" data-act="mchk" data-id="${esc(x.id)}" aria-pressed="${done}" aria-label="${esc(x.n)} ${done?'offen':'erledigt'}">${CHECK}</button>${x.own?`<button class="mx-d" data-act="mdel" data-id="${esc(x.id)}">Löschen</button>`:''}</div></article>`;
+ return `<article class="mx ${done?'done':''}" data-id="${esc(x.id)}"><div><b>${esc(x.n)}${x.own?'<span class="own">eigene</span>':''}</b>${x.d?`<span class="dose">${esc(x.d)}</span>`:''}${x.c?`<div class="cue">${esc(x.c)}</div>`:''}${x.own?'':howHTML(x.id)}</div><div class="mx-act">${x.sec?`<button class="mx-t" data-act="mtim" data-id="${esc(x.id)}" aria-label="Timer ${x.sec} Sekunden">${x.sec} s</button>`:''}<button class="mx-c" data-act="mchk" data-id="${esc(x.id)}" aria-pressed="${done}" aria-label="${esc(x.n)} ${done?'offen':'erledigt'}">${CHECK}</button>${x.own?`<button class="mx-d" data-act="mdel" data-id="${esc(x.id)}">Löschen</button>`:''}</div></article>`;
 }
 function renderMobility(){
  loadM();
@@ -1381,6 +1452,7 @@ function delMob(id,btn){
  renderMobility();toast('Übung gelöscht');
 }
 loadM();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
 render();
 })();
