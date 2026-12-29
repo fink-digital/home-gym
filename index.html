@@ -560,15 +560,15 @@ const DAYS={
   {id:'dl',name:'Kreuzheben',sets:3,target:'5',min:5,max:5,load:'kg',rep:'Wdh',rest:180,bar:1,inc:5,note:'Obergriff so lange der Griff hält, auf Drop-Matten.'},
   {id:'ohp',name:'Überkopfdrücken',sets:3,target:'6–8',min:6,max:8,load:'kg',rep:'Wdh',rest:0,ss:'3a',bar:1,inc:2.5,note:'Stehend, Po und Bauch fest. Dann direkt 3b.'},
   {id:'fw',name:"Farmer's Walk",sets:3,target:'40–60',min:40,max:60,load:'kg/H',rep:'m',rest:120,ss:'3b',inc:2.5,note:'Tri-Grip-Scheiben, Gewicht pro Hand. Länger tragen statt schwerer – Haltekraft wie in langen Abfahrten.'},
-  {id:'rr',name:'Ring-Rudern',sets:2,target:'12–15',min:12,max:15,load:'none',rep:'Wdh',rest:0,ss:'4a',note:'Körper gestreckt, Brust zu den Ringen, Schulterblätter zusammen. Schwerer: Füße weiter nach vorne. Dann direkt 4b.'},
-  {id:'nc',name:'Nordic Curls',sets:2,target:'3–5',min:3,max:5,load:'none',rep:'Wdh',rest:60,ss:'4b',note:'Fersen unter Sofa oder beladener Stange fixieren, Hüfte gestreckt, so langsam wie möglich nach vorne absenken, mit den Händen abfangen. Erstes Mal nur 1×3 – heftiger Muskelkater.'}
+  {id:'rr',name:'Ring-Rudern',sets:3,target:'12–15',min:12,max:15,load:'none',rep:'Wdh',rest:0,ss:'4a',note:'Körper gestreckt, Brust zu den Ringen, Schulterblätter zusammen. Schwerer: Füße weiter nach vorne. Dann direkt 4b.'},
+  {id:'nc',name:'Nordic Curls',sets:3,target:'3–5',min:3,max:5,load:'none',rep:'Wdh',rest:60,ss:'4b',note:'Fersen unter Sofa oder beladener Stange fixieren, Hüfte gestreckt, so langsam wie möglich nach vorne absenken, mit den Händen abfangen. Erstes Mal nur 1×3 – heftiger Muskelkater.'}
  ]},
  C:{title:'Tag C',focus:'Frontkniebeuge · Split Squat + Rudern · Dips + Rotation',main:'fs',ex:[
   {id:'fs',name:'Frontkniebeuge',sets:3,target:'5',min:5,max:5,load:'kg',rep:'Wdh',rest:150,bar:1,inc:2.5,note:'Ca. 70–80 % der Kniebeuge von Tag A, nicht bis ans Limit. Ellbogen hoch, Oberkörper aufrecht. Safetys 86 cm.'},
   {id:'bss',name:'Bulgarian Split Squat',sets:3,target:'8/S',min:8,max:8,load:'kg',rep:'/Seite',rest:0,ss:'2a',inc:2.5,note:'3 s langsam absenken, dann kontrolliert hoch. Gesamtgewicht eintragen. Dann direkt 2b.'},
   {id:'row',name:'Langhantelrudern',sets:3,target:'8',min:8,max:8,load:'kg',rep:'Wdh',rest:90,ss:'2b',bar:1,inc:2.5,note:'Alternative: Ring-Rudern.'},
   {id:'dip',name:'Ring-Dips',sets:3,target:'5–8',min:5,max:8,load:'+kg',rep:'Wdh',rest:0,ss:'3a',note:'Ringe stabil halten. Dann direkt 3b.'},
-  {id:'lm',name:'Landmine Rotation',sets:2,target:'8/S',min:8,max:8,load:'kg',rep:'/Seite',rest:90,ss:'3b',inc:2.5,note:'Kontrolliert, Rotation aus Hüfte und Rumpf.'}
+  {id:'lm',name:'Landmine Rotation',sets:3,target:'8/S',min:8,max:8,load:'kg',rep:'/Seite',rest:90,ss:'3b',inc:2.5,note:'Kontrolliert, Rotation aus Hüfte und Rumpf.'}
  ]}
 };
 /* Mobility: Strichfiguren (viewBox 120x80, Boden y=76) */
@@ -779,7 +779,11 @@ let V=hasDraft()?'T':'D';
 function getDraft(day){
   const key=day+(lightOn()?'L':'');
   const d=S.draft[key]||(S.draft[key]={});
-  exList(day).forEach(ex=>{if(!d[ex.id]){const kg=ex.light?ex.lg:suggest(ex).kg;d[ex.id]=Array.from({length:ex.sets},()=>({kg,reps:null,done:false}))}});
+  exList(day).forEach(ex=>{
+    const kg=ex.light?ex.lg:suggest(ex).kg;
+    if(!Array.isArray(d[ex.id]))d[ex.id]=[];
+    while(d[ex.id].length<ex.sets)d[ex.id].push({kg,reps:null,done:false});
+  });
   return d;
 }
 function dayPick(){
