@@ -1,32 +1,55 @@
 <!doctype html>
-<html lang="de-AT" data-theme="dark">
+<html lang="de-AT" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0e1013;color:#ecebe6}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<meta name="theme-color" content="#0e1013">
-<meta name="color-scheme" content="dark">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ebe4d8;color:#2c2a26}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="theme-color" content="#ebe4d8">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){
+  var pref='system';
+  try{pref=localStorage.getItem('homegym.theme.v1')||'system'}catch(e){}
+  if(pref!=='light'&&pref!=='dark'&&pref!=='system')pref='system';
+  var dark=pref==='dark'||(pref==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.documentElement.style.colorScheme=dark?'dark':'light';
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',dark?'#141612':'#ebe4d8');
+})();
+</script>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Home Gym">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Home Gym Training v7</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0e1013;--surface:#171a1f;--surface2:#1d2127;--fg:#ecebe6;--muted:#c2c7ce;--line:#2a2f37;
-  --accent:#4d8dff;--accent-fg:#06122a;--accent-soft:#16243d;--ok:#4cc27a;--ok-soft:#14291c;--warn:#ff8f57;--warn-soft:#33200f;
-  --p20:#1d5bbf;--p15:#e0b21b;--p10:#2c8549;--p5:#e9e9e6;--p25:#c62828;--p125:#9aa1aa;--plate-edge:#ffffff22;
-  --shadow:0 1px 2px #00000040;
-  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --bg:#ebe4d8;--surface:#f7f3ec;--surface2:#e2d9cb;--fg:#2c2a26;--muted:#4e524b;--line:#d4cbbd;
+  --accent:#164a2e;--accent-fg:#f4faf6;--accent-soft:#d5e8db;--ok:#1b6b32;--ok-soft:#dcefdc;--warn:#9a4a10;--warn-soft:#f6e4d2;
+  --p20:#1d5bbf;--p15:#c9a017;--p10:#2c8549;--p5:#f4f1ea;--p25:#c62828;--p125:#8b8680;--plate-edge:#2c2a2633;
+  --shadow:0 1px 2px #2c2a2614;
+  --display:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --c-kraft:#3d6b4f;--c-rouvy:#6b4ea3;--c-pendeln:#1a7a78;--c-mtb:#3d7a45;--c-sonst:#6b6f68;
+  --bad:#b42318;--bad-soft:#f6d9d6;--amber:#b85e0c;
+  --lamp-red:#d32f2f;--lamp-amber:#ef6c00;--lamp-green:#2e7d32;
+  color-scheme:light}
+html[data-theme="dark"]{
+  --bg:#141612;--surface:#1c1f1a;--surface2:#262a24;--fg:#eceae3;--muted:#c4c8be;--line:#343a32;
+  --accent:#6fbf8c;--accent-fg:#0c1a12;--accent-soft:#1a2e22;--ok:#6fcf86;--ok-soft:#17301f;--warn:#f0a15a;--warn-soft:#332414;
+  --p5:#e9e9e6;--plate-edge:#ffffff22;--shadow:0 1px 2px #00000040;
+  --c-kraft:#6fbf8c;--c-rouvy:#b39aee;--c-pendeln:#4ec8c4;--c-mtb:#6fcf86;--c-sonst:#9aa194;
+  --bad:#ff7a70;--bad-soft:#3a1c1a;--amber:#ffb15a;
+  --lamp-red:#ef5350;--lamp-amber:#ff9800;--lamp-green:#66bb6a;
   color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--text);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
@@ -152,8 +175,6 @@ details.card>summary::-webkit-details-marker{display:none}
 @media (max-width:380px){h1{font-size:38px}.clock{font-size:34px}.tbtn{min-width:42px;padding:0 7px}}
 
 /* ===== v3: Trainingskalender & Belastungs-Ampel ===== */
-:root{--c-kraft:var(--accent);--c-rouvy:#8250d4;--c-pendeln:#119a9a;--c-mtb:#2c8549;--c-sonst:#8d939c;--bad:#c62828;--bad-soft:#fbe3e3;--amber:#e8871e}
-:root{--c-rouvy:#a98bf0;--c-pendeln:#3fc4c4;--c-mtb:#4cc27a;--c-sonst:#8d939c;--bad:#ff6b6b;--bad-soft:#3a1717;--amber:#ffa24a}
 .tabs{grid-template-columns:.8fr .8fr .8fr 1.3fr 1.1fr;gap:4px}
 .tab{padding:9px 2px}.tab.wide{font-size:18px}.tab.wide small{font-size:10px}
 .hint{font-size:12px;color:var(--muted);font-weight:400}
@@ -412,6 +433,57 @@ body.timed .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .scheme{font-size:14px}
 body.train .wrap{padding-bottom:210px}
 body.train.timed .wrap{padding-bottom:250px}
+
+/* ===== v7 light: warm stone, forest accent, night mode ===== */
+body{font-family:var(--text)}
+h1{font-family:var(--display);font-weight:800;letter-spacing:0;font-size:34px}
+.eyebrow,.lbl,.nx-l,.warm h4,.count,.wkcount,.scheme,.dose,.tbtn,.field input,.field label,.hist .d,.hist li span:last-child,.lc-pt,.cwd,.dd-h span,.ent .em,.mstat span,.mx .own,.fig .lb,.ptext b,.wset b,.st3 b,.setrow .n,.stepper button,.stepper input,.stepper .mn span,.pres button,.rpe-g button,.rate .mnv,.mx-t,.mx-c,.mx-d{
+  font-family:var(--text);letter-spacing:0;text-transform:none}
+.lbl,.nx-l,.warm h4{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;text-transform:none}
+.eyebrow{text-transform:none;letter-spacing:0;font-weight:700}
+.summary h3,.hist h3,.cal-h h2,.dd-h h3,.sh-head h2,.mpre button b{font-family:var(--text);text-transform:none;letter-spacing:0}
+.card,.lc,.wd,.cd,.ent,.chip,.ghost,.btn,.seg button,.mpre button,.nb,.donebtn,.tbtn,.wset,.st3,.lt,.pill,.tp{
+  border-color:transparent}
+.card,.lc{background:var(--surface);box-shadow:none}
+.lc{border:0}
+.seg button,.mpre button,.types button,.rpe-g button,.pres button,.nb,.ghost,.btn,.chip,.donebtn,.tbtn,.field input,.notein,.msel,.datebar input{
+  border:0;background:var(--surface2)}
+.seg{background:var(--surface2);padding:4px;border-radius:14px;gap:4px}
+.seg button{background:transparent}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--fg)}
+.seg button[aria-pressed="true"][data-v="frisch"]{background:var(--ok);color:#fff}
+.seg button[aria-pressed="true"][data-v="muede"]{background:var(--warn);color:#fff}
+.seg button[aria-pressed="true"][data-v="okay"]{background:var(--surface);color:var(--fg)}
+.chip[aria-pressed="true"],.mpre button[aria-pressed="true"],.dpick button[aria-selected="true"]{background:var(--surface);color:var(--fg);border-color:transparent}
+.mpre button[aria-pressed="true"] small{color:var(--muted)}
+.btn.go,.primary,.tbtn.go{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+.tabs{background:var(--surface);box-shadow:0 -8px 24px #2c2a2612}
+.tab[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
+.wd{background:var(--surface)}
+.wd.s{background:var(--surface2)}
+.wd.t .dn{color:var(--accent)}
+.cd{border:0;background:var(--surface)}
+.cd.s{box-shadow:inset 0 0 0 2px var(--accent)}
+.timer,.timer.mob{display:block;background:var(--surface);box-shadow:0 -6px 24px #2c2a2614}
+.timer .tin{width:100%}
+.clock{font-family:var(--text);font-variant-numeric:tabular-nums}
+.timer.run .clock{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.how>summary,.startlink{color:var(--fg)}
+.how .vid{background:var(--surface2);color:var(--fg);border:0}
+.mx .dose,.mob .dose{color:var(--muted)}
+.lamp-bg{fill:var(--surface2);stroke:transparent}
+.lc-note,.info,.lt{border:0;background:var(--surface2)}
+.ent{border:0;background:var(--surface)}
+.theme-seg{margin-top:10px}
+.ampel-lab{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800}
+.lc.green .ampel-lab{color:var(--ok)}
+.lc.orange .ampel-lab{color:var(--warn)}
+.lc.red .ampel-lab{color:var(--bad)}
+.lc.low .ampel-lab,.lc.collect .ampel-lab{color:var(--muted)}
+html[data-theme="dark"] .tabs{box-shadow:0 -8px 24px #00000040}
+html[data-theme="dark"] .timer{box-shadow:0 -6px 24px #00000040}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{background:var(--surface2)}
+html[data-theme="dark"] .chip[aria-pressed="true"],html[data-theme="dark"] .mpre button[aria-pressed="true"],html[data-theme="dark"] .dpick button[aria-selected="true"]{background:var(--surface2)}
 </style>
 
 <div class="wrap">
@@ -1074,8 +1146,11 @@ function assess(){
  return {st,level,head,text};
 }
 function lamp(level){
- const on={red:0,orange:1,green:2,low:2,collect:-1}[level],cols=['var(--bad)','var(--amber)','var(--ok)'];
- return '<svg class="lamp" viewBox="0 0 28 72" aria-hidden="true"><rect x="1" y="1" width="26" height="70" rx="13" class="lamp-bg"/>'+[0,1,2].map(i=>'<circle cx="14" cy="'+(14+i*22)+'" r="8.5" fill="'+cols[i]+'" opacity="'+(on===i?1:.16)+'"/>').join('')+'</svg>';
+ const on={red:0,orange:1,green:2,low:2,collect:-1}[level],cols=['var(--lamp-red)','var(--lamp-amber)','var(--lamp-green)'];
+ return '<svg class="lamp" viewBox="0 0 28 72" aria-hidden="true"><rect x="1" y="1" width="26" height="70" rx="13" class="lamp-bg"/>'+[0,1,2].map(i=>'<circle cx="14" cy="'+(14+i*22)+'" r="8.5" fill="'+cols[i]+'" opacity="'+(on===i?1:.18)+'"/>').join('')+'</svg>';
+}
+function ampelLabel(level){
+ return {red:'Rot',orange:'Orange',green:'Grün',low:'Grün',collect:'Noch offen'}[level]||'';
 }
 function chartHTML(){
  const t=todayK(),mon=mondayOf(t),m=loadMap(),vals=[],labs=[];
@@ -1119,7 +1194,7 @@ function nxHTML(A){
 }
 function ampelCard(){
  const A=assess(),st=A.st;
- let h='<section class="lc '+A.level+'" id="lcard"><div class="lc-top">'+lamp(A.level)+'<div><div class="eyebrow">Belastungs-Ampel</div><div class="lc-head">'+A.head+'</div><p class="lc-text">'+A.text+'</p></div></div>';
+ let h='<section class="lc '+A.level+'" id="lcard"><div class="lc-top">'+lamp(A.level)+'<div><div class="eyebrow">Belastungs-Ampel</div><div class="lc-head">'+A.head+'</div><div class="ampel-lab">'+ampelLabel(A.level)+'</div><p class="lc-text">'+A.text+'</p></div></div>';
  if(st.days<WARM_DAYS){const d=Math.min(st.days,WARM_DAYS);h+='<div class="lc-prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+WARM_DAYS+'" aria-valuenow="'+d+'"><span style="width:'+(d/WARM_DAYS*100)+'%"></span></div><div class="lc-pt">Tag '+d+' von '+WARM_DAYS+'</div>'}
  return h+nxHTML(A)+'</section>';
 }
@@ -1190,7 +1265,7 @@ function renderDash(){
  let h='<div class="dash">'+ampelCard()+dashActions();
  h+='<details class="card" id="wk"><summary><span class="sumtitle">Wochenbelastung</span><span class="count">7 Tage '+fmtL(st.acute)+(st.ratio!=null?' · ×'+fmtR(st.ratio):'')+'</span></summary><div class="warm">'+detailsInner()+'</div></details>';
  h+=(CAL.view==='month'?calHTML():weekHTML())+dayDetail(CAL.sel);
- h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training, Kalender und Mobility) als Datei.</p><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div><a class="startlink" href="./einstieg/">Einstieg teilen<small>Eigene App für kurze Einheiten: '+esc(startShareUrl())+'</small></a><div class="row"><button class="ghost" data-act="copystart">Link kopieren</button></div></div></details></div>';
+ h+='<details class="card" id="bk"><summary><span class="sumtitle">Daten &amp; Backup</span></summary><div class="warm"><p class="hint" style="margin:0">Alles liegt nur auf diesem Gerät. Exportiere ab und zu ein Backup (Training, Kalender und Mobility) als Datei.</p><div class="lbl">Darstellung</div><div class="seg theme-seg" role="group" aria-label="Darstellung">'+[['light','Hell'],['dark','Dunkel'],['system','System']].map(p=>'<button data-act="theme" data-v="'+p[0]+'" aria-pressed="'+(themePref()===p[0])+'">'+p[1]+'</button>').join('')+'</div><div class="row"><button class="ghost" data-act="export">Backup speichern</button><button class="ghost" data-act="copy">Kopieren</button><button class="ghost" data-act="import">Wiederherstellen</button></div><a class="startlink" href="./einstieg/">Einstieg teilen<small>Eigene App für kurze Einheiten: '+esc(startShareUrl())+'</small></a><div class="row"><button class="ghost" data-act="copystart">Link kopieren</button></div></div></details></div>';
  const wasWk=document.querySelector('#wk')&&document.querySelector('#wk').open,wasBk=document.querySelector('#bk')&&document.querySelector('#bk').open;
  $('#main').innerHTML=h;
  if(wasWk)$('#wk').open=true;if(wasBk)$('#bk').open=true;
@@ -1291,6 +1366,7 @@ document.addEventListener('click',e=>{
   case 'next':calMonth(1);break;
   case 'today':calInit();renderDash();break;
   case 'caltoggle':if(!CAL)calInit();CAL.view=CAL.view==='month'?'week':'month';renderDash();break;
+  case 'theme':setThemePref(b.dataset.v);if(V==='D')renderDash();break;
   case 'type':{SH.e.type=b.dataset.v;if(!SH.minTouched)SH.e.min=durOf(SH.e.type);paintSheet();break}
   case 'pre':SH.e.min=+b.dataset.v;SH.minTouched=true;paintSheet();break;
   case 'step':SH.e.min=Math.max(5,Math.min(720,(+SH.e.min||0)+ +b.dataset.n));SH.minTouched=true;paintSheet();break;
@@ -1494,6 +1570,26 @@ function delMob(id,btn){
  M.custom=M.custom.filter(c=>c.id!==id);delete M.done[id];saveM();
  renderMobility();toast('Übung gelöscht');
 }
+const TKEY='homegym.theme.v1';
+function themePref(){
+ try{const p=localStorage.getItem(TKEY);if(p==='light'||p==='dark'||p==='system')return p}catch(e){}
+ return 'system';
+}
+function applyTheme(){
+ const pref=themePref();
+ const dark=pref==='dark'||(pref==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ document.documentElement.style.colorScheme=dark?'dark':'light';
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',dark?'#141612':'#ebe4d8');
+}
+function setThemePref(v){
+ if(v!=='light'&&v!=='dark'&&v!=='system')return;
+ try{localStorage.setItem(TKEY,v)}catch(e){}
+ applyTheme();
+}
+applyTheme();
+try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(themePref()==='system')applyTheme()})}catch(e){}
 loadM();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
