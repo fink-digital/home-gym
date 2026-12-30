@@ -1,4 +1,4 @@
-const CACHE = 'homegym-v7.2';
+const CACHE = 'homegym-v7.3';
 const ASSETS = [
   './',
   './index.html',
