@@ -1,12 +1,15 @@
-const CACHE = 'homegym-v7.1';
+const CACHE = 'homegym-v7.3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './icon.svg',
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './favicon.ico',
+  './favicon-32.png'
 ];
 
 self.addEventListener('install', event => {
